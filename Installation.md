@@ -16,14 +16,14 @@
 ### 1. Install the package
 
 ```bash
-npm install @ivanwilliammd/satusehat-integration-node
+npm install @ivanwilliammd/satusehat-integration
 ```
 
 Or with yarn / pnpm:
 
 ```bash
-yarn add @ivanwilliammd/satusehat-integration-node
-pnpm add @ivanwilliammd/satusehat-integration-node
+yarn add @ivanwilliammd/satusehat-integration
+pnpm add @ivanwilliammd/satusehat-integration
 ```
 
 ### 2. Install TypeScript types (if needed)
@@ -97,13 +97,13 @@ The package supports both ESM and CommonJS:
 **ESM** (`"type": "module"` in package.json):
 
 ```typescript
-import { OAuth2Client, SSRequest } from 'satusehat-integration-node';
+import { OAuth2Client, SSRequest } from 'satusehat-integration';
 ```
 
 **CommonJS**:
 
 ```typescript
-const { OAuth2Client, SSRequest } = require('satusehat-integration-node');
+const { OAuth2Client, SSRequest } = require('satusehat-integration');
 ```
 
 ---
@@ -124,7 +124,7 @@ const { OAuth2Client, SSRequest } = require('satusehat-integration-node');
 
 ```typescript
 import 'dotenv/config';
-import { OAuth2Client } from 'satusehat-integration-node';
+import { OAuth2Client } from 'satusehat-integration';
 
 async function main() {
   const client = new OAuth2Client({

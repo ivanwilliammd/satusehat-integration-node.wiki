@@ -12,7 +12,7 @@
 ## Quick Start
 
 ```bash
-npm install @ivanwilliammd/satusehat-integration-node
+npm install @ivanwilliammd/satusehat-integration
 ```
 
 ```env
@@ -29,7 +29,7 @@ import {
   Identifier,
   HumanName,
   PayloadBuilderPatient,
-} from 'satusehat-integration-node';
+} from 'satusehat-integration';
 
 async function main() {
   // Initialize OAuth2 client
@@ -102,7 +102,7 @@ main();
 ## Architecture Overview
 
 ```
-satusehat-integration-node/
+satusehat-integration/
 ├── src/
 │   ├── oauth2-client.ts    # OAuth2 token management
 │   ├── ss-request.ts      # HTTP client (get/post/put/delete)
