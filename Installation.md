@@ -16,14 +16,14 @@
 ### 1. Install the package
 
 ```bash
-npm install satusehat-integration-node
+npm install @ivanwilliammd/satusehat-integration-node
 ```
 
 Or with yarn / pnpm:
 
 ```bash
-yarn add satusehat-integration-node
-pnpm add satusehat-integration-node
+yarn add @ivanwilliammd/satusehat-integration-node
+pnpm add @ivanwilliammd/satusehat-integration-node
 ```
 
 ### 2. Install TypeScript types (if needed)

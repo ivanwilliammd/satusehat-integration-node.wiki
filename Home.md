@@ -12,7 +12,7 @@
 ## Quick Start
 
 ```bash
-npm install satusehat-integration-node
+npm install @ivanwilliammd/satusehat-integration-node
 ```
 
 ```env
