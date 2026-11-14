@@ -108,7 +108,25 @@ for r in satusehat-integration satusehat-integration-node satusehat-integration-
 done | awk '{print $1}' | sort -u | wc -l     # harus 1
 ```
 
-## 7. Pekerjaan berikut
+## 7. Builder vs parser (temuan)
+
+Tidak setiap resource punya parser — di keempat SDK lain maupun di sini:
+
+```
+builder      141 (PHP/Node/Python/Go) · 4 (Rust)
+parser        18 (PHP/Node/Python/Go) · 0 (Rust)
+parser ⊆ builder: ya, tidak ada parser tanpa builder
+builder tanpa parser: 123
+```
+
+18 resource yang punya parser: Device, DiagnosticReport, DocumentReference, Encounter,
+GenomicStudy, Group, Location, MolecularSequence, Observation, Organization, Patient,
+Practitioner, Procedure, RelatedPerson, RiskAssessment, ServiceRequest, Specimen, Task.
+
+Artinya "parity" tidak berarti 141 parser. Cakupan parser mengikuti resource yang lazim dibaca
+balik dari SATUSEHAT, bukan seluruh katalog.
+
+## 8. Pekerjaan berikut
 
 1. **Go: ekspor 629 metode builder** — penghalang pemakaian nyata; butuh toolchain sehat.
 2. **Node/Python/Go: berkas uji** — 8–9 vs 53 di PHP; cakupan perilaku belum terukur.
