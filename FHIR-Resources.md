@@ -1,130 +1,194 @@
-# FHIR Resources
+# FHIR resources
 
-All 112 FHIR R4 resources implemented in this package.
-
----
-
-## Resource Summary
-
-| # | Resource | FHIR Spec |
-|---|----------|-----------|
-| 1 | Account | [HL7 FHIR](https://hl7.org/fhir/R4/account.html) |
-| 2 | AdverseEvent | [HL7 FHIR](https://hl7.org/fhir/R4/adverseevent.html) |
-| 3 | AllergyIntolerance | [HL7 FHIR](https://hl7.org/fhir/R4/allergyintolerance.html) |
-| 4 | Appointment | [HL7 FHIR](https://hl7.org/fhir/R4/appointment.html) |
-| 5 | AppointmentResponse | [HL7 FHIR](https://hl7.org/fhir/R4/appointmentresponse.html) |
-| 6 | AuditEvent | [HL7 FHIR](https://hl7.org/fhir/R4/auditevent.html) |
-| 7 | Basic | [HL7 FHIR](https://hl7.org/fhir/R4/basic.html) |
-| 8 | Binary | [HL7 FHIR](https://hl7.org/fhir/R4/binary.html) |
-| 9 | BiologicallyDerivedProduct | [HL7 FHIR](https://hl7.org/fhir/R4/biologicallyderivedproduct.html) |
-| 10 | BodyStructure | [HL7 FHIR](https://hl7.org/fhir/R4/bodystructure.html) |
-| 11 | Bundle | [HL7 FHIR](https://hl7.org/fhir/R4/bundle.html) |
-| 12 | CarePlan | [HL7 FHIR](https://hl7.org/fhir/R4/careplan.html) |
-| 13 | CareTeam | [HL7 FHIR](https://hl7.org/fhir/R4/careteam.html) |
-| 14 | ChargeItem | [HL7 FHIR](https://hl7.org/fhir/R4/chargeitem.html) |
-| 15 | ChargeItemDefinition | [HL7 FHIR](https://hl7.org/fhir/R4/chargeitemdefinition.html) |
-| 16 | ChargeItemResponse | [HL7 FHIR](https://hl7.org/fhir/R4/chargeitemresponse.html) |
-| 17 | Claim | [HL7 FHIR](https://hl7.org/fhir/R4/claim.html) |
-| 18 | ClaimResponse | [HL7 FHIR](https://hl7.org/fhir/R4/claimresponse.html) |
-| 19 | ClinicalImpression | [HL7 FHIR](https://hl7.org/fhir/R4/clinicalimpression.html) |
-| 20 | Communication | [HL7 FHIR](https://hl7.org/fhir/R4/communication.html) |
-| 21 | CommunicationRequest | [HL7 FHIR](https://hl7.org/fhir/R4/communicationrequest.html) |
-| 22 | Composition | [HL7 FHIR](https://hl7.org/fhir/R4/composition.html) |
-| 23 | Condition | [HL7 FHIR](https://hl7.org/fhir/R4/condition.html) |
-| 24 | Consent | [HL7 FHIR](https://hl7.org/fhir/R4/consent.html) |
-| 25 | Contract | [HL7 FHIR](https://hl7.org/fhir/R4/contract.html) |
-| 26 | Coverage | [HL7 FHIR](https://hl7.org/fhir/R4/coverage.html) |
-| 27 | CoverageEligibilityRequest | [HL7 FHIR](https://hl7.org/fhir/R4/coverageeligibilityrequest.html) |
-| 28 | CoverageEligibilityResponse | [HL7 FHIR](https://hl7.org/fhir/R4/coverageeligibilityresponse.html) |
-| 29 | DetectedIssue | [HL7 FHIR](https://hl7.org/fhir/R4/detectedissue.html) |
-| 30 | Device | [HL7 FHIR](https://hl7.org/fhir/R4/device.html) |
-| 31 | DeviceDefinition | [HL7 FHIR](https://hl7.org/fhir/R4/devicedefinition.html) |
-| 32 | DeviceRequest | [HL7 FHIR](https://hl7.org/fhir/R4/devicerequest.html) |
-| 33 | DeviceUseStatement | [HL7 FHIR](https://hl7.org/fhir/R4/deviceusestatement.html) |
-| 34 | DiagnosticReport | [HL7 FHIR](https://hl7.org/fhir/R4/diagnosticreport.html) |
-| 35 | DocumentReference | [HL7 FHIR](https://hl7.org/fhir/R4/documentreference.html) |
-| 36 | EffectEvidenceSynthesis | [HL7 FHIR](https://hl7.org/fhir/R4/effectevidencesynthesis.html) |
-| 37 | Encounter | [HL7 FHIR](https://hl7.org/fhir/R4/encounter.html) |
-| 38 | EnrollmentRequest | [HL7 FHIR](https://hl7.org/fhir/R4/enrollmentrequest.html) |
-| 39 | EpisodeOfCare | [HL7 FHIR](https://hl7.org/fhir/R4/episodeofcare.html) |
-| 40 | EventDefinition | [HL7 FHIR](https://hl7.org/fhir/R4/eventdefinition.html) |
-| 41 | Evidence | [HL7 FHIR](https://hl7.org/fhir/R4/evidence.html) |
-| 42 | EvidenceVariable | [HL7 FHIR](https://hl7.org/fhir/R4/evidencevariable.html) |
-| 43 | ExampleScenario | [HL7 FHIR](https://hl7.org/fhir/R4/examplescenario.html) |
-| 44 | FamilyMemberHistory | [HL7 FHIR](https://hl7.org/fhir/R4/familymemberhistory.html) |
-| 45 | Flag | [HL7 FHIR](https://hl7.org/fhir/R4/flag.html) |
-| 46 | GenomicStudy | [HL7 FHIR](https://hl7.org/fhir/R4/genomicstudy.html) |
-| 47 | Goal | [HL7 FHIR](https://hl7.org/fhir/R4/goal.html) |
-| 48 | Group | [HL7 FHIR](https://hl7.org/fhir/R4/group.html) |
-| 49 | GuidanceResponse | [HL7 FHIR](https://hl7.org/fhir/R4/guidanceresponse.html) |
-| 50 | ImagingManifest | [HL7 FHIR](https://hl7.org/fhir/R4/imagingmanifest.html) |
-| 51 | ImagingSelection | [HL7 FHIR](https://hl7.org/fhir/R4/imagingselection.html) |
-| 52 | ImagingStudy | [HL7 FHIR](https://hl7.org/fhir/R4/imagingstudy.html) |
-| 53 | Immunization | [HL7 FHIR](https://hl7.org/fhir/R4/immunization.html) |
-| 54 | ImmunizationEvaluation | [HL7 FHIR](https://hl7.org/fhir/R4/immunizationevaluation.html) |
-| 55 | ImmunizationRecommendation | [HL7 FHIR](https://hl7.org/fhir/R4/immunizationrecommendation.html) |
-| 56 | Invoice | [HL7 FHIR](https://hl7.org/fhir/R4/invoice.html) |
-| 57 | Library | [HL7 FHIR](https://hl7.org/fhir/R4/library.html) |
-| 58 | Linkage | [HL7 FHIR](https://hl7.org/fhir/R4/linkage.html) |
-| 59 | List | [HL7 FHIR](https://hl7.org/fhir/R4/list.html) |
-| 60 | Location | [HL7 FHIR](https://hl7.org/fhir/R4/location.html) |
-| 61 | Measure | [HL7 FHIR](https://hl7.org/fhir/R4/measure.html) |
-| 62 | MeasureReport | [HL7 FHIR](https://hl7.org/fhir/R4/measurereport.html) |
-| 63 | Media | [HL7 FHIR](https://hl7.org/fhir/R4/media.html) |
-| 64 | Medication | [HL7 FHIR](https://hl7.org/fhir/R4/medication.html) |
-| 65 | MedicationAdministration | [HL7 FHIR](https://hl7.org/fhir/R4/medicationadministration.html) |
-| 66 | MedicationDispense | [HL7 FHIR](https://hl7.org/fhir/R4/medicationdispense.html) |
-| 67 | MedicationRequest | [HL7 FHIR](https://hl7.org/fhir/R4/medicationrequest.html) |
-| 68 | MedicationStatement | [HL7 FHIR](https://hl7.org/fhir/R4/medicationstatement.html) |
-| 69 | MessageDefinition | [HL7 FHIR](https://hl7.org/fhir/R4/messagedefinition.html) |
-| 70 | MessageHeader | [HL7 FHIR](https://hl7.org/fhir/R4/messageheader.html) |
-| 71 | MolecularSequence | [HL7 FHIR](https://hl7.org/fhir/R4/molecularsequence.html) |
-| 72 | NutritionOrder | [HL7 FHIR](https://hl7.org/fhir/R4/nutritionorder.html) |
-| 73 | Observation | [HL7 FHIR](https://hl7.org/fhir/R4/observation.html) |
-| 74 | OperationOutcome | [HL7 FHIR](https://hl7.org/fhir/R4/operationoutcome.html) |
-| 75 | Organization | [HL7 FHIR](https://hl7.org/fhir/R4/organization.html) |
-| 76 | Patient | [HL7 FHIR](https://hl7.org/fhir/R4/patient.html) |
-| 77 | PaymentNotice | [HL7 FHIR](https://hl7.org/fhir/R4/paymentnotice.html) |
-| 78 | PaymentReconciliation | [HL7 FHIR](https://hl7.org/fhir/R4/paymentreconciliation.html) |
-| 79 | Person | [HL7 FHIR](https://hl7.org/fhir/R4/person.html) |
-| 80 | PlanDefinition | [HL7 FHIR](https://hl7.org/fhir/R4/plandefinition.html) |
-| 81 | Practitioner | [HL7 FHIR](https://hl7.org/fhir/R4/practitioner.html) |
-| 82 | PractitionerRole | [HL7 FHIR](https://hl7.org/fhir/R4/practitionerrole.html) |
-| 83 | Procedure | [HL7 FHIR](https://hl7.org/fhir/R4/procedure.html) |
-| 84 | Provenance | [HL7 FHIR](https://hl7.org/fhir/R4/provenance.html) |
-| 85 | Questionnaire | [HL7 FHIR](https://hl7.org/fhir/R4/questionnaire.html) |
-| 86 | QuestionnaireResponse | [HL7 FHIR](https://hl7.org/fhir/R4/questionnaireresponse.html) |
-| 87 | RelatedPerson | [HL7 FHIR](https://hl7.org/fhir/R4/relatedperson.html) |
-| 88 | RequestGroup | [HL7 FHIR](https://hl7.org/fhir/R4/requestgroup.html) |
-| 89 | ResearchDefinition | [HL7 FHIR](https://hl7.org/fhir/R4/researchdefinition.html) |
-| 90 | ResearchElementDefinition | [HL7 FHIR](https://hl7.org/fhir/R4/researchelementdefinition.html) |
-| 91 | ResearchSubject | [HL7 FHIR](https://hl7.org/fhir/R4/researchsubject.html) |
-| 92 | RiskAssessment | [HL7 FHIR](https://hl7.org/fhir/R4/riskassessment.html) |
-| 93 | RiskEvidenceSynthesis | [HL7 FHIR](https://hl7.org/fhir/R4/riskevidencesynthesis.html) |
-| 94 | Schedule | [HL7 FHIR](https://hl7.org/fhir/R4/schedule.html) |
-| 95 | SearchParameter | [HL7 FHIR](https://hl7.org/fhir/R4/searchparameter.html) |
-| 96 | ServiceRequest | [HL7 FHIR](https://hl7.org/fhir/R4/servicerequest.html) |
-| 97 | Slot | [HL7 FHIR](https://hl7.org/fhir/R4/slot.html) |
-| 98 | Specimen | [HL7 FHIR](https://hl7.org/fhir/R4/specimen.html) |
-| 99 | Substance | [HL7 FHIR](https://hl7.org/fhir/R4/substance.html) |
-| 100 | SubstanceNucleicAcid | [HL7 FHIR](https://hl7.org/fhir/R4/substancenucleicacid.html) |
-| 101 | SubstancePolymer | [HL7 FHIR](https://hl7.org/fhir/R4/substancepolymer.html) |
-| 102 | SubstanceProtein | [HL7 FHIR](https://hl7.org/fhir/R4/substanceprotein.html) |
-| 103 | SubstanceSourceMaterial | [HL7 FHIR](https://hl7.org/fhir/R4/substancesourcematerial.html) |
-| 104 | SubstanceSpecification | [HL7 FHIR](https://hl7.org/fhir/R4/substancespecification.html) |
-| 105 | Subscription | [HL7 FHIR](https://hl7.org/fhir/R4/subscription.html) |
-| 106 | SupplyDelivery | [HL7 FHIR](https://hl7.org/fhir/R4/supplydelivery.html) |
-| 107 | SupplyRequest | [HL7 FHIR](https://hl7.org/fhir/R4/supplyrequest.html) |
-| 108 | Task | [HL7 FHIR](https://hl7.org/fhir/R4/task.html) |
-| 109 | TestReport | [HL7 FHIR](https://hl7.org/fhir/R4/testreport.html) |
-| 110 | TestScript | [HL7 FHIR](https://hl7.org/fhir/R4/testscript.html) |
-| 111 | VerificationResult | [HL7 FHIR](https://hl7.org/fhir/R4/verificationresult.html) |
-| 112 | VisionPrescription | [HL7 FHIR](https://hl7.org/fhir/R4/visionprescription.html) |
+**Bahasa / Language:** [English](#english) · [Bahasa Indonesia](#bahasa-indonesia)
 
 ---
 
-## SATUSEHAT Core (50)
-Patient, Practitioner, Organization, Location, Endpoint, AllergyIntolerance, CarePlan, ChargeItem, ChargeItemDefinition, ChargeItemResponse, Claim, ClaimResponse, ClinicalImpression, Composition, Condition, Coverage, CoverageEligibilityRequest, CoverageEligibilityResponse, Device, DiagnosticReport, DocumentReference, Encounter, EpisodeOfCare, FamilyMemberHistory, GenomicStudy, Goal, Group, ImagingStudy, Immunization, Invoice, Medication, MedicationAdministration, MedicationDispense, MedicationRequest, MedicationStatement, MolecularSequence, NutritionOrder, Observation, Patient, PaymentNotice, PaymentReconciliation, Practitioner, PractitionerRole, Procedure, QuestionnaireResponse, RelatedPerson, RiskAssessment, ServiceRequest, Specimen, Substance, Task
+## English
 
-## Additional FHIR R4 (62)
-AdverseEvent, Appointment, AppointmentResponse, AuditEvent, Basic, Binary, BiologicallyDerivedProduct, BodyStructure, CareTeam, Communication, CommunicationRequest, Consent, Contract, DetectedIssue, DeviceDefinition, DeviceRequest, DeviceUseStatement, EffectEvidenceSynthesis, EnrollmentRequest, EventDefinition, Evidence, EvidenceVariable, ExampleScenario, Flag, GuidanceResponse, ImagingManifest, ImagingSelection, ImmunizationEvaluation, ImmunizationRecommendation, Library, Linkage, List, Measure, MeasureReport, Media, MessageDefinition, MessageHeader, OperationOutcome, Person, PlanDefinition, Provenance, Questionnaire, RequestGroup, ResearchDefinition, ResearchElementDefinition, ResearchSubject, RiskEvidenceSynthesis, Schedule, SearchParameter, Slot, Subscription, SubstanceNucleicAcid, SubstancePolymer, SubstanceProtein, SubstanceSourceMaterial, SubstanceSpecification, SupplyDelivery, SupplyRequest, TestReport, TestScript, VerificationResult, VisionPrescription
+141 resources are implemented in this package: every one has a `PayloadBuilder` and a matching parser,
+so a payload can be built and a response can be read back with the same element names.
+
+| what | how to check |
+|---|---|
+| builder count | `ls src/builder/*.ts | grep -v .test.ts | grep -v index | grep -v datatypeInput | wc -l` → 141 |
+| parser count | `ls src/parser/*Parser.ts | wc -l` → 142 (141 resources + `Bundle`) |
+| R4 membership | `data/r4_elements.json`, generated from the official HL7 `profiles-resources.json` |
+
+Seven builders target resources that do **not** exist in FHIR R4 (`BillingStatus`, `ChargeItemResponse`,
+`GenomicStudy`, `ImagingManifest`, `ImagingSelection`, `PurificationDecision`, `ResourceGuide`). They are
+kept for existing callers; a FHIR R4 server rejects those payloads. They are marked `not in R4` below.
+
+Which of these SATUSEHAT actually accepts is decided by the SATUSEHAT implementation guide, not by this
+table. Use the guide to choose the resources for a use case, then this table to see whether the package
+can build them.
+
+---
+
+## Bahasa Indonesia
+
+141 resource tersedia di paket ini: semuanya punya `PayloadBuilder` dan parser pasangannya, jadi payload
+bisa dibangun dan respons bisa dibaca kembali dengan nama elemen yang sama.
+
+| hal | cara memeriksa |
+|---|---|
+| jumlah builder | `ls src/builder/*.ts | grep -v .test.ts | grep -v index | grep -v datatypeInput | wc -l` → 141 |
+| jumlah parser | `ls src/parser/*Parser.ts | wc -l` → 142 (141 resource + `Bundle`) |
+| keanggotaan R4 | `data/r4_elements.json`, dihasilkan dari `profiles-resources.json` HL7 resmi |
+
+Tujuh builder menyasar resource yang **tidak** ada di FHIR R4 (`BillingStatus`, `ChargeItemResponse`,
+`GenomicStudy`, `ImagingManifest`, `ImagingSelection`, `PurificationDecision`, `ResourceGuide`).
+Dipertahankan untuk pemanggil lama; server FHIR R4 akan menolak payload tersebut. Ketujuhnya bertanda
+`not in R4` di bawah.
+
+Resource mana yang benar-benar diterima SATUSEHAT ditentukan implementation guide SATUSEHAT, bukan tabel
+ini. Pakai IG untuk memilih resource bagi satu kasus, lalu tabel ini untuk melihat apakah paket bisa
+membangunnya.
+
+---
+
+## Resource index
+
+| # | Resource | Builder | Parser | Spec |
+|---|---|---|---|---|
+| 1 | Account | `AccountBuilder` | yes | [R4](https://hl7.org/fhir/R4/account.html) |
+| 2 | ActivityDefinition | `ActivityDefinitionBuilder` | yes | [R4](https://hl7.org/fhir/R4/activitydefinition.html) |
+| 3 | AdverseEvent | `AdverseEventBuilder` | yes | [R4](https://hl7.org/fhir/R4/adverseevent.html) |
+| 4 | AllergyIntolerance | `AllergyIntoleranceBuilder` | yes | [R4](https://hl7.org/fhir/R4/allergyintolerance.html) |
+| 5 | Appointment | `AppointmentBuilder` | yes | [R4](https://hl7.org/fhir/R4/appointment.html) |
+| 6 | AppointmentResponse | `AppointmentResponseBuilder` | yes | [R4](https://hl7.org/fhir/R4/appointmentresponse.html) |
+| 7 | AuditEvent | `AuditEventBuilder` | yes | [R4](https://hl7.org/fhir/R4/auditevent.html) |
+| 8 | Basic | `BasicBuilder` | yes | [R4](https://hl7.org/fhir/R4/basic.html) |
+| 9 | BillingStatus | `BillingStatusBuilder` | yes | **not in R4** |
+| 10 | Binary | `BinaryBuilder` | yes | [R4](https://hl7.org/fhir/R4/binary.html) |
+| 11 | BiologicallyDerivedProduct | `BiologicallyDerivedProductBuilder` | yes | [R4](https://hl7.org/fhir/R4/biologicallyderivedproduct.html) |
+| 12 | BodyStructure | `BodyStructureBuilder` | yes | [R4](https://hl7.org/fhir/R4/bodystructure.html) |
+| 13 | Bundle | `BundleBuilder` | yes | [R4](https://hl7.org/fhir/R4/bundle.html) |
+| 14 | CapabilityStatement | `CapabilityStatementBuilder` | yes | [R4](https://hl7.org/fhir/R4/capabilitystatement.html) |
+| 15 | CarePlan | `CarePlanBuilder` | yes | [R4](https://hl7.org/fhir/R4/careplan.html) |
+| 16 | CareTeam | `CareTeamBuilder` | yes | [R4](https://hl7.org/fhir/R4/careteam.html) |
+| 17 | CatalogEntry | `CatalogEntryBuilder` | yes | [R4](https://hl7.org/fhir/R4/catalogentry.html) |
+| 18 | ChargeItem | `ChargeItemBuilder` | yes | [R4](https://hl7.org/fhir/R4/chargeitem.html) |
+| 19 | ChargeItemDefinition | `ChargeItemDefinitionBuilder` | yes | [R4](https://hl7.org/fhir/R4/chargeitemdefinition.html) |
+| 20 | ChargeItemResponse | `ChargeItemResponseBuilder` | yes | **not in R4** |
+| 21 | Claim | `ClaimBuilder` | yes | [R4](https://hl7.org/fhir/R4/claim.html) |
+| 22 | ClaimResponse | `ClaimResponseBuilder` | yes | [R4](https://hl7.org/fhir/R4/claimresponse.html) |
+| 23 | ClinicalImpression | `ClinicalImpressionBuilder` | yes | [R4](https://hl7.org/fhir/R4/clinicalimpression.html) |
+| 24 | Communication | `CommunicationBuilder` | yes | [R4](https://hl7.org/fhir/R4/communication.html) |
+| 25 | CommunicationRequest | `CommunicationRequestBuilder` | yes | [R4](https://hl7.org/fhir/R4/communicationrequest.html) |
+| 26 | Composition | `CompositionBuilder` | yes | [R4](https://hl7.org/fhir/R4/composition.html) |
+| 27 | Condition | `ConditionBuilder` | yes | [R4](https://hl7.org/fhir/R4/condition.html) |
+| 28 | Consent | `ConsentBuilder` | yes | [R4](https://hl7.org/fhir/R4/consent.html) |
+| 29 | Contract | `ContractBuilder` | yes | [R4](https://hl7.org/fhir/R4/contract.html) |
+| 30 | Coverage | `CoverageBuilder` | yes | [R4](https://hl7.org/fhir/R4/coverage.html) |
+| 31 | CoverageEligibilityRequest | `CoverageEligibilityRequestBuilder` | yes | [R4](https://hl7.org/fhir/R4/coverageeligibilityrequest.html) |
+| 32 | CoverageEligibilityResponse | `CoverageEligibilityResponseBuilder` | yes | [R4](https://hl7.org/fhir/R4/coverageeligibilityresponse.html) |
+| 33 | DetectedIssue | `DetectedIssueBuilder` | yes | [R4](https://hl7.org/fhir/R4/detectedissue.html) |
+| 34 | Device | `DeviceBuilder` | yes | [R4](https://hl7.org/fhir/R4/device.html) |
+| 35 | DeviceDefinition | `DeviceDefinitionBuilder` | yes | [R4](https://hl7.org/fhir/R4/devicedefinition.html) |
+| 36 | DeviceMetric | `DeviceMetricBuilder` | yes | [R4](https://hl7.org/fhir/R4/devicemetric.html) |
+| 37 | DeviceRequest | `DeviceRequestBuilder` | yes | [R4](https://hl7.org/fhir/R4/devicerequest.html) |
+| 38 | DeviceUseStatement | `DeviceUseStatementBuilder` | yes | [R4](https://hl7.org/fhir/R4/deviceusestatement.html) |
+| 39 | DiagnosticReport | `DiagnosticReportBuilder` | yes | [R4](https://hl7.org/fhir/R4/diagnosticreport.html) |
+| 40 | DocumentManifest | `DocumentManifestBuilder` | yes | [R4](https://hl7.org/fhir/R4/documentmanifest.html) |
+| 41 | DocumentReference | `DocumentReferenceBuilder` | yes | [R4](https://hl7.org/fhir/R4/documentreference.html) |
+| 42 | EffectEvidenceSynthesis | `EffectEvidenceSynthesisBuilder` | yes | [R4](https://hl7.org/fhir/R4/effectevidencesynthesis.html) |
+| 43 | Encounter | `EncounterBuilder` | yes | [R4](https://hl7.org/fhir/R4/encounter.html) |
+| 44 | Endpoint | `EndpointBuilder` | yes | [R4](https://hl7.org/fhir/R4/endpoint.html) |
+| 45 | EnrollmentRequest | `EnrollmentRequestBuilder` | yes | [R4](https://hl7.org/fhir/R4/enrollmentrequest.html) |
+| 46 | EnrollmentResponse | `EnrollmentResponseBuilder` | yes | [R4](https://hl7.org/fhir/R4/enrollmentresponse.html) |
+| 47 | EpisodeOfCare | `EpisodeOfCareBuilder` | yes | [R4](https://hl7.org/fhir/R4/episodeofcare.html) |
+| 48 | EventDefinition | `EventDefinitionBuilder` | yes | [R4](https://hl7.org/fhir/R4/eventdefinition.html) |
+| 49 | Evidence | `EvidenceBuilder` | yes | [R4](https://hl7.org/fhir/R4/evidence.html) |
+| 50 | EvidenceVariable | `EvidenceVariableBuilder` | yes | [R4](https://hl7.org/fhir/R4/evidencevariable.html) |
+| 51 | ExampleScenario | `ExampleScenarioBuilder` | yes | [R4](https://hl7.org/fhir/R4/examplescenario.html) |
+| 52 | ExplanationOfBenefit | `ExplanationOfBenefitBuilder` | yes | [R4](https://hl7.org/fhir/R4/explanationofbenefit.html) |
+| 53 | FamilyMemberHistory | `FamilyMemberHistoryBuilder` | yes | [R4](https://hl7.org/fhir/R4/familymemberhistory.html) |
+| 54 | Flag | `FlagBuilder` | yes | [R4](https://hl7.org/fhir/R4/flag.html) |
+| 55 | GenomicStudy | `GenomicStudyBuilder` | yes | **not in R4** |
+| 56 | Goal | `GoalBuilder` | yes | [R4](https://hl7.org/fhir/R4/goal.html) |
+| 57 | Group | `GroupBuilder` | yes | [R4](https://hl7.org/fhir/R4/group.html) |
+| 58 | GuidanceResponse | `GuidanceResponseBuilder` | yes | [R4](https://hl7.org/fhir/R4/guidanceresponse.html) |
+| 59 | HealthcareService | `HealthcareServiceBuilder` | yes | [R4](https://hl7.org/fhir/R4/healthcareservice.html) |
+| 60 | ImagingManifest | `ImagingManifestBuilder` | yes | **not in R4** |
+| 61 | ImagingSelection | `ImagingSelectionBuilder` | yes | **not in R4** |
+| 62 | ImagingStudy | `ImagingStudyBuilder` | yes | [R4](https://hl7.org/fhir/R4/imagingstudy.html) |
+| 63 | Immunization | `ImmunizationBuilder` | yes | [R4](https://hl7.org/fhir/R4/immunization.html) |
+| 64 | ImmunizationEvaluation | `ImmunizationEvaluationBuilder` | yes | [R4](https://hl7.org/fhir/R4/immunizationevaluation.html) |
+| 65 | ImmunizationRecommendation | `ImmunizationRecommendationBuilder` | yes | [R4](https://hl7.org/fhir/R4/immunizationrecommendation.html) |
+| 66 | InsurancePlan | `InsurancePlanBuilder` | yes | [R4](https://hl7.org/fhir/R4/insuranceplan.html) |
+| 67 | Invoice | `InvoiceBuilder` | yes | [R4](https://hl7.org/fhir/R4/invoice.html) |
+| 68 | Library | `LibraryBuilder` | yes | [R4](https://hl7.org/fhir/R4/library.html) |
+| 69 | Linkage | `LinkageBuilder` | yes | [R4](https://hl7.org/fhir/R4/linkage.html) |
+| 70 | List | `ListResourceBuilder` | yes | [R4](https://hl7.org/fhir/R4/list.html) |
+| 71 | Location | `LocationBuilder` | yes | [R4](https://hl7.org/fhir/R4/location.html) |
+| 72 | Measure | `MeasureBuilder` | yes | [R4](https://hl7.org/fhir/R4/measure.html) |
+| 73 | MeasureReport | `MeasureReportBuilder` | yes | [R4](https://hl7.org/fhir/R4/measurereport.html) |
+| 74 | Media | `MediaBuilder` | yes | [R4](https://hl7.org/fhir/R4/media.html) |
+| 75 | Medication | `MedicationBuilder` | yes | [R4](https://hl7.org/fhir/R4/medication.html) |
+| 76 | MedicationAdministration | `MedicationAdministrationBuilder` | yes | [R4](https://hl7.org/fhir/R4/medicationadministration.html) |
+| 77 | MedicationDispense | `MedicationDispenseBuilder` | yes | [R4](https://hl7.org/fhir/R4/medicationdispense.html) |
+| 78 | MedicationKnowledge | `MedicationKnowledgeBuilder` | yes | [R4](https://hl7.org/fhir/R4/medicationknowledge.html) |
+| 79 | MedicationRequest | `MedicationRequestBuilder` | yes | [R4](https://hl7.org/fhir/R4/medicationrequest.html) |
+| 80 | MedicationStatement | `MedicationStatementBuilder` | yes | [R4](https://hl7.org/fhir/R4/medicationstatement.html) |
+| 81 | MedicinalProduct | `MedicinalProductBuilder` | yes | [R4](https://hl7.org/fhir/R4/medicinalproduct.html) |
+| 82 | MedicinalProductAuthorization | `MedicinalProductAuthorizationBuilder` | yes | [R4](https://hl7.org/fhir/R4/medicinalproductauthorization.html) |
+| 83 | MedicinalProductContraindication | `MedicinalProductContraindicationBuilder` | yes | [R4](https://hl7.org/fhir/R4/medicinalproductcontraindication.html) |
+| 84 | MedicinalProductIndication | `MedicinalProductIndicationBuilder` | yes | [R4](https://hl7.org/fhir/R4/medicinalproductindication.html) |
+| 85 | MedicinalProductIngredient | `MedicinalProductIngredientBuilder` | yes | [R4](https://hl7.org/fhir/R4/medicinalproductingredient.html) |
+| 86 | MedicinalProductInteraction | `MedicinalProductInteractionBuilder` | yes | [R4](https://hl7.org/fhir/R4/medicinalproductinteraction.html) |
+| 87 | MedicinalProductManufactured | `MedicinalProductManufacturedBuilder` | yes | [R4](https://hl7.org/fhir/R4/medicinalproductmanufactured.html) |
+| 88 | MedicinalProductPackaged | `MedicinalProductPackagedBuilder` | yes | [R4](https://hl7.org/fhir/R4/medicinalproductpackaged.html) |
+| 89 | MedicinalProductPharmaceutical | `MedicinalProductPharmaceuticalBuilder` | yes | [R4](https://hl7.org/fhir/R4/medicinalproductpharmaceutical.html) |
+| 90 | MedicinalProductUndesirableEffect | `MedicinalProductUndesirableEffectBuilder` | yes | [R4](https://hl7.org/fhir/R4/medicinalproductundesirableeffect.html) |
+| 91 | MessageDefinition | `MessageDefinitionBuilder` | yes | [R4](https://hl7.org/fhir/R4/messagedefinition.html) |
+| 92 | MessageHeader | `MessageHeaderBuilder` | yes | [R4](https://hl7.org/fhir/R4/messageheader.html) |
+| 93 | MolecularSequence | `MolecularSequenceBuilder` | yes | [R4](https://hl7.org/fhir/R4/molecularsequence.html) |
+| 94 | NutritionOrder | `NutritionOrderBuilder` | yes | [R4](https://hl7.org/fhir/R4/nutritionorder.html) |
+| 95 | Observation | `ObservationBuilder` | yes | [R4](https://hl7.org/fhir/R4/observation.html) |
+| 96 | ObservationDefinition | `ObservationDefinitionBuilder` | yes | [R4](https://hl7.org/fhir/R4/observationdefinition.html) |
+| 97 | OperationOutcome | `OperationOutcomeBuilder` | yes | [R4](https://hl7.org/fhir/R4/operationoutcome.html) |
+| 98 | Organization | `OrganizationBuilder` | yes | [R4](https://hl7.org/fhir/R4/organization.html) |
+| 99 | OrganizationAffiliation | `OrganizationAffiliationBuilder` | yes | [R4](https://hl7.org/fhir/R4/organizationaffiliation.html) |
+| 100 | Patient | `PatientBuilder` | yes | [R4](https://hl7.org/fhir/R4/patient.html) |
+| 101 | PaymentNotice | `PaymentNoticeBuilder` | yes | [R4](https://hl7.org/fhir/R4/paymentnotice.html) |
+| 102 | PaymentReconciliation | `PaymentReconciliationBuilder` | yes | [R4](https://hl7.org/fhir/R4/paymentreconciliation.html) |
+| 103 | Person | `PersonBuilder` | yes | [R4](https://hl7.org/fhir/R4/person.html) |
+| 104 | PlanDefinition | `PlanDefinitionBuilder` | yes | [R4](https://hl7.org/fhir/R4/plandefinition.html) |
+| 105 | Practitioner | `PractitionerBuilder` | yes | [R4](https://hl7.org/fhir/R4/practitioner.html) |
+| 106 | PractitionerRole | `PractitionerRoleBuilder` | yes | [R4](https://hl7.org/fhir/R4/practitionerrole.html) |
+| 107 | Procedure | `ProcedureBuilder` | yes | [R4](https://hl7.org/fhir/R4/procedure.html) |
+| 108 | Provenance | `ProvenanceBuilder` | yes | [R4](https://hl7.org/fhir/R4/provenance.html) |
+| 109 | PurificationDecision | `PurificationDecisionBuilder` | yes | **not in R4** |
+| 110 | Questionnaire | `QuestionnaireBuilder` | yes | [R4](https://hl7.org/fhir/R4/questionnaire.html) |
+| 111 | QuestionnaireResponse | `QuestionnaireResponseBuilder` | yes | [R4](https://hl7.org/fhir/R4/questionnaireresponse.html) |
+| 112 | RelatedPerson | `RelatedPersonBuilder` | yes | [R4](https://hl7.org/fhir/R4/relatedperson.html) |
+| 113 | RequestGroup | `RequestGroupBuilder` | yes | [R4](https://hl7.org/fhir/R4/requestgroup.html) |
+| 114 | ResearchDefinition | `ResearchDefinitionBuilder` | yes | [R4](https://hl7.org/fhir/R4/researchdefinition.html) |
+| 115 | ResearchElementDefinition | `ResearchElementDefinitionBuilder` | yes | [R4](https://hl7.org/fhir/R4/researchelementdefinition.html) |
+| 116 | ResearchStudy | `ResearchStudyBuilder` | yes | [R4](https://hl7.org/fhir/R4/researchstudy.html) |
+| 117 | ResearchSubject | `ResearchSubjectBuilder` | yes | [R4](https://hl7.org/fhir/R4/researchsubject.html) |
+| 118 | ResourceGuide | `ResourceGuideBuilder` | yes | **not in R4** |
+| 119 | RiskAssessment | `RiskAssessmentBuilder` | yes | [R4](https://hl7.org/fhir/R4/riskassessment.html) |
+| 120 | RiskEvidenceSynthesis | `RiskEvidenceSynthesisBuilder` | yes | [R4](https://hl7.org/fhir/R4/riskevidencesynthesis.html) |
+| 121 | Schedule | `ScheduleBuilder` | yes | [R4](https://hl7.org/fhir/R4/schedule.html) |
+| 122 | SearchParameter | `SearchParameterBuilder` | yes | [R4](https://hl7.org/fhir/R4/searchparameter.html) |
+| 123 | ServiceRequest | `ServiceRequestBuilder` | yes | [R4](https://hl7.org/fhir/R4/servicerequest.html) |
+| 124 | Slot | `SlotBuilder` | yes | [R4](https://hl7.org/fhir/R4/slot.html) |
+| 125 | Specimen | `SpecimenBuilder` | yes | [R4](https://hl7.org/fhir/R4/specimen.html) |
+| 126 | SpecimenDefinition | `SpecimenDefinitionBuilder` | yes | [R4](https://hl7.org/fhir/R4/specimendefinition.html) |
+| 127 | Subscription | `SubscriptionBuilder` | yes | [R4](https://hl7.org/fhir/R4/subscription.html) |
+| 128 | Substance | `SubstanceBuilder` | yes | [R4](https://hl7.org/fhir/R4/substance.html) |
+| 129 | SubstanceNucleicAcid | `SubstanceNucleicAcidBuilder` | yes | [R4](https://hl7.org/fhir/R4/substancenucleicacid.html) |
+| 130 | SubstancePolymer | `SubstancePolymerBuilder` | yes | [R4](https://hl7.org/fhir/R4/substancepolymer.html) |
+| 131 | SubstanceProtein | `SubstanceProteinBuilder` | yes | [R4](https://hl7.org/fhir/R4/substanceprotein.html) |
+| 132 | SubstanceReferenceInformation | `SubstanceReferenceInformationBuilder` | yes | [R4](https://hl7.org/fhir/R4/substancereferenceinformation.html) |
+| 133 | SubstanceSourceMaterial | `SubstanceSourceMaterialBuilder` | yes | [R4](https://hl7.org/fhir/R4/substancesourcematerial.html) |
+| 134 | SubstanceSpecification | `SubstanceSpecificationBuilder` | yes | [R4](https://hl7.org/fhir/R4/substancespecification.html) |
+| 135 | SupplyDelivery | `SupplyDeliveryBuilder` | yes | [R4](https://hl7.org/fhir/R4/supplydelivery.html) |
+| 136 | SupplyRequest | `SupplyRequestBuilder` | yes | [R4](https://hl7.org/fhir/R4/supplyrequest.html) |
+| 137 | Task | `TaskBuilder` | yes | [R4](https://hl7.org/fhir/R4/task.html) |
+| 138 | TestReport | `TestReportBuilder` | yes | [R4](https://hl7.org/fhir/R4/testreport.html) |
+| 139 | TestScript | `TestScriptBuilder` | yes | [R4](https://hl7.org/fhir/R4/testscript.html) |
+| 140 | VerificationResult | `VerificationResultBuilder` | yes | [R4](https://hl7.org/fhir/R4/verificationresult.html) |
+| 141 | VisionPrescription | `VisionPrescriptionBuilder` | yes | [R4](https://hl7.org/fhir/R4/visionprescription.html) |
