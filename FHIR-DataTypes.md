@@ -1,14 +1,146 @@
-# FHIR DataTypes
+# FHIR data types
 
-Package: `@satusehat/integration-node`
-
-All DataTypes are TypeScript classes with `toJSON()` method returning FHIR JSON (nil values excluded).
+**Bahasa / Language:** [English](#english) · [Bahasa Indonesia](#bahasa-indonesia)
 
 ---
 
-## Identity & Person
+## English
 
-### Identifier
+33 data type classes in one module, `src/datatype/datatypes.ts`. They exist so a payload field can be
+built from parts instead of a hand-written object.
+
+### Conventions
+
+- `DataType` is an **interface** with a single method, `toArray()`, not an abstract class. Any object that
+  implements `toArray()` can be nested inside another data type or a builder.
+- **Empty values are dropped.** A field set to `null`, `undefined`, or `''` never reaches the payload; an
+  empty array is dropped too.
+- **Nested types are converted recursively**, so `CodeableConcept` containing `Coding` objects produces
+  plain JSON at every level.
+- **No validation.** `Reference` will happily hold `Patient/` with no id; the server is the judge.
+- `Age`, `Distance`, `Duration`, `Count`, and `SimpleQuantity` extend `Quantity`; the difference is intent,
+  not shape.
+
+| # | Class | Fields |
+|---|---|---|
+| 1 | `Identifier` | system + value, `use`, `type`, `period`, `assigner` |
+| 2 | `HumanName` | family, given, prefix, suffix, `use` |
+| 3 | `Address` | line, city, district, state, postalCode, country |
+| 4 | `ContactPoint` | system, value, use, rank |
+| 5 | `Coding` | system, code, display, version |
+| 6 | `CodeableConcept` | Coding array + text |
+| 7 | `Reference` | reference, type, identifier, display |
+| 8 | `Period` | start / end |
+| 9 | `Quantity` | value, comparator, unit, system, code |
+| 10 | `Age` | Quantity used for an age |
+| 11 | `Distance` | Quantity used for a distance |
+| 12 | `Duration` | Quantity with a time unit |
+| 13 | `Count` | Quantity used for a count |
+| 14 | `SimpleQuantity` | Quantity without comparator |
+| 15 | `Annotation` | author, time, text |
+| 16 | `Attachment` | contentType, data, url, title |
+| 17 | `Money` | value + currency |
+| 18 | `Narrative` | status + div (XHTML) |
+| 19 | `Range` | low / high (Quantity) |
+| 20 | `Ratio` | numerator / denominator |
+| 21 | `Signature` | type, when, who, data |
+| 22 | `TimingRepeat` | bounds, count, duration, frequency, period |
+| 23 | `Timing` | event, repeat, code |
+| 24 | `DosageDoseAndRate` | type, dose, rate |
+| 25 | `Dosage` | timing, route, doseAndRate |
+| 26 | `DataRequirement` | type, profile, subject, codeFilter |
+| 27 | `Expression` | language, expression, description |
+| 28 | `Extension` | url + value[x] |
+| 29 | `ParameterDefinition` | name, type, min, max |
+| 30 | `RelatedArtifact` | type, label, url, document |
+| 31 | `TriggerDefinition` | type, name, timing, condition |
+| 32 | `SampledData` | origin, period, dimensions, data |
+| 33 | `ParameterComponent` | name + value[x] |
+
+### Which one to reach for
+
+| need | type |
+|---|---|
+| identity (NIK, IHS, passport) | `Identifier` |
+| a coded value (diagnosis, LOINC) | `CodeableConcept` + `Coding` |
+| a measured value with a unit | `Quantity` or `SimpleQuantity` |
+| a pointer to another resource | `Reference` |
+| a date or a span of time | `Period`, `Timing`, `Duration` |
+| free text with an author | `Annotation`, `Narrative` |
+
+---
+
+## Bahasa Indonesia
+
+33 kelas tipe data dalam satu modul, `src/datatype/datatypes.ts`. Keberadaannya supaya sebuah field
+payload bisa disusun dari bagian-bagian, bukan objek yang ditulis tangan.
+
+### Kebiasaan yang berlaku
+
+- `DataType` adalah **interface** dengan satu metode, `toArray()`, bukan kelas abstrak. Objek apa pun yang
+  mengimplementasikan `toArray()` bisa disarangkan di dalam tipe data lain atau di dalam builder.
+- **Nilai kosong dibuang.** Field yang diisi `null`, `undefined`, atau `''` tidak pernah sampai ke
+  payload; array kosong juga dibuang.
+- **Tipe bersarang dikonversi rekursif**, jadi `CodeableConcept` yang berisi objek `Coding` menghasilkan
+  JSON biasa di setiap tingkat.
+- **Tanpa validasi.** `Reference` akan menerima `Patient/` tanpa id; server yang menilai.
+- `Age`, `Distance`, `Duration`, `Count`, dan `SimpleQuantity` mewarisi `Quantity`; bedanya niat, bukan
+  bentuk.
+
+| # | Kelas | Field |
+|---|---|---|
+| 1 | `Identifier` | system + value, `use`, `type`, `period`, `assigner` |
+| 2 | `HumanName` | family, given, prefix, suffix, `use` |
+| 3 | `Address` | line, city, district, state, postalCode, country |
+| 4 | `ContactPoint` | system, value, use, rank |
+| 5 | `Coding` | system, code, display, version |
+| 6 | `CodeableConcept` | Coding array + text |
+| 7 | `Reference` | reference, type, identifier, display |
+| 8 | `Period` | start / end |
+| 9 | `Quantity` | value, comparator, unit, system, code |
+| 10 | `Age` | Quantity used for an age |
+| 11 | `Distance` | Quantity used for a distance |
+| 12 | `Duration` | Quantity with a time unit |
+| 13 | `Count` | Quantity used for a count |
+| 14 | `SimpleQuantity` | Quantity without comparator |
+| 15 | `Annotation` | author, time, text |
+| 16 | `Attachment` | contentType, data, url, title |
+| 17 | `Money` | value + currency |
+| 18 | `Narrative` | status + div (XHTML) |
+| 19 | `Range` | low / high (Quantity) |
+| 20 | `Ratio` | numerator / denominator |
+| 21 | `Signature` | type, when, who, data |
+| 22 | `TimingRepeat` | bounds, count, duration, frequency, period |
+| 23 | `Timing` | event, repeat, code |
+| 24 | `DosageDoseAndRate` | type, dose, rate |
+| 25 | `Dosage` | timing, route, doseAndRate |
+| 26 | `DataRequirement` | type, profile, subject, codeFilter |
+| 27 | `Expression` | language, expression, description |
+| 28 | `Extension` | url + value[x] |
+| 29 | `ParameterDefinition` | name, type, min, max |
+| 30 | `RelatedArtifact` | type, label, url, document |
+| 31 | `TriggerDefinition` | type, name, timing, condition |
+| 32 | `SampledData` | origin, period, dimensions, data |
+| 33 | `ParameterComponent` | name + value[x] |
+
+### Kapan memakai yang mana
+
+| kebutuhan | tipe |
+|---|---|
+| identitas (NIK, IHS, paspor) | `Identifier` |
+| nilai berkode (diagnosis, LOINC) | `CodeableConcept` + `Coding` |
+| nilai terukur dengan satuan | `Quantity` atau `SimpleQuantity` |
+| penunjuk ke resource lain | `Reference` |
+| tanggal atau rentang waktu | `Period`, `Timing`, `Duration` |
+| teks bebas dengan penulis | `Annotation`, `Narrative` |
+
+---
+
+## Examples
+
+### Identity & Person
+
+#### Identifier
 ```typescript
 import { Identifier, CodeableConcept, Period, Reference } from '@satusehat/integration-node';
 
@@ -23,7 +155,7 @@ const identifier = new Identifier({
 // toJSON(): {"system":"...","value":"3312345678901234","use":"official","type":{"coding":[],"text":"NIK"},"period":{"start":"2020-01-01T00:00:00+00:00"},"assigner":{"reference":"Organization/123"}}
 ```
 
-### HumanName
+#### HumanName
 ```typescript
 import { HumanName } from '@satusehat/integration-node';
 
@@ -37,7 +169,7 @@ const name = new HumanName({
 // toJSON(): {"use":"official","family":"Doe","given":["John","Michael"],"prefix":["Dr."],"suffix":["SpPD"]}
 ```
 
-### Address
+#### Address
 ```typescript
 import { Address } from '@satusehat/integration-node';
 
@@ -49,7 +181,7 @@ const address = new Address({
 });
 ```
 
-### ContactPoint
+#### ContactPoint
 ```typescript
 import { ContactPoint } from '@satusehat/integration-node';
 
@@ -62,9 +194,9 @@ const phone = new ContactPoint({
 
 ---
 
-## Coding & Concept
+### Coding & Concept
 
-### Coding
+#### Coding
 ```typescript
 import { Coding } from '@satusehat/integration-node';
 
@@ -74,7 +206,7 @@ const gender = new Coding({
 });
 ```
 
-### CodeableConcept
+#### CodeableConcept
 ```typescript
 import { CodeableConcept, Coding } from '@satusehat/integration-node';
 
@@ -102,9 +234,9 @@ const conditionCode = new CodeableConcept()
 
 ---
 
-## Medical / Clinical
+### Medical / Clinical
 
-### Quantity
+#### Quantity
 ```typescript
 import { Quantity } from '@satusehat/integration-node';
 
@@ -115,7 +247,7 @@ const quantity = new Quantity({
 });
 ```
 
-### Range, Ratio, Annotation
+#### Range, Ratio, Annotation
 ```typescript
 import { Range, Quantity, Ratio, Annotation } from '@satusehat/integration-node';
 
@@ -138,9 +270,9 @@ const note = new Annotation({
 
 ---
 
-## Temporal
+### Temporal
 
-### Period
+#### Period
 ```typescript
 import { Period } from '@satusehat/integration-node';
 
@@ -152,9 +284,9 @@ const period = new Period({
 
 ---
 
-## Document / Content
+### Document / Content
 
-### Narrative
+#### Narrative
 ```typescript
 import { Narrative } from '@satusehat/integration-node';
 
@@ -164,7 +296,7 @@ const narrative = new Narrative({
 });
 ```
 
-### Attachment
+#### Attachment
 ```typescript
 import { Attachment } from '@satusehat/integration-node';
 
@@ -179,9 +311,9 @@ const attachment = new Attachment({
 
 ---
 
-## Reference & Infrastructure
+### Reference & Infrastructure
 
-### Reference
+#### Reference
 ```typescript
 import { Reference } from '@satusehat/integration-node';
 
@@ -192,7 +324,7 @@ const ref = new Reference({
 // toJSON(): {"reference":"Patient/abc-123-uuid","display":"John Doe"}
 ```
 
-### Extension
+#### Extension
 ```typescript
 import { Extension } from '@satusehat/integration-node';
 
@@ -202,7 +334,7 @@ const ext = new Extension({
 });
 ```
 
-### Money
+#### Money
 ```typescript
 import { Money } from '@satusehat/integration-node';
 
@@ -211,40 +343,3 @@ const amount = new Money({ value: 150000.00, currency: 'IDR' });
 ```
 
 ---
-
-## All 32 DataType Classes
-
-| # | Class | Description |
-|---|-------|-------------|
-| 1 | `DataType` | Abstract base; toJSON(), nil filtering |
-| 2 | `Identifier` | Identifier with system/value |
-| 3 | `HumanName` | Person name |
-| 4 | `Address` | FHIR Address |
-| 5 | `ContactPoint` | Phone/email/fax |
-| 6 | `CodeableConcept` | Coding array + text |
-| 7 | `Coding` | system, code, display |
-| 8 | `Reference` | Reference to another resource |
-| 9 | `Period` | Start/end time period |
-| 10 | `Quantity` | Numeric value with unit |
-| 11 | `SimpleQuantity` | UCUM-constrained Quantity |
-| 12 | `Range` | Low/high range |
-| 13 | `Ratio` | Numerator/denominator |
-| 14 | `Age` | Age quantity |
-| 15 | `Duration` | Duration quantity |
-| 16 | `Distance` | Distance quantity |
-| 17 | `Count` | Count quantity |
-| 18 | `Money` | Monetary amount |
-| 19 | `Narrative` | XHTML narrative |
-| 20 | `Annotation` | Clinical annotation |
-| 21 | `Attachment` | Content attachment |
-| 22 | `Signature` | Digital signature |
-| 23 | `Dosage` | Medication dosage instructions |
-| 24 | `DosageDoseAndRate` | Dosage dose and rate |
-| 25 | `Timing` | Event timing schedule |
-| 26 | `TimingRepeat` | Repeat timing pattern |
-| 27 | `Extension` | FHIR extension wrapper |
-| 28 | `RelatedArtifact` | Related resource artifact |
-| 29 | `Expression` | Clinical expression |
-| 30 | `TriggerDefinition` | Event trigger |
-| 31 | `ParameterDefinition` | Parameter definition |
-| 32 | `DataRequirement` | Data requirements for queries |
