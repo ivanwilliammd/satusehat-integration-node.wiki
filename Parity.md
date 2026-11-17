@@ -18,12 +18,12 @@ Diukur: 2026-11-17 · commit PHP `1dd2a3e`
 
 | bagian | PHP | Node | Python | Go | Rust |
 |---|---|---|---|---|---|
-| payload builder | 141 | 141 | 141 | 141 | 133 |
+| payload builder | 141 | 141 | 141 | 141 | 136 |
 | datatype | 33 | 33 | 33 | 33 | 12 |
 | terminology files | 23 | 23 | 24 | 23 | 1 |
 | queue files | 8 | 8 | 8 | 8 | 1 |
 | parser files | 142 | 142 | 141 | 142 | 1 |
-| test files | 238 | 214 | 220 | 252 | 376 |
+| test files | 238 | 214 | 220 | 253 | 381 |
 | metode builder tidak diekspor (Go) | — | — | — | 62 dari 1788 | — |
 
 Catatan pembacaan: kolom *parser files*, *terminology files*, dan *queue files* menghitung
