@@ -22,9 +22,9 @@ Diukur: 2026-11-17 · commit PHP `1dd2a3e`
 | builder coverage (names PHP can build) | 141/141 | — | — | — | 141/141 |
 | datatype | 33 | 33 | 33 | 33 | 33 |
 | terminology files | 23 | 23 | 24 | 23 | 1 |
-| queue files | 8 | 8 | 8 | 8 | 3 |
+| queue files | 8 | 8 | 8 | 8 | 5 |
 | parser files | 142 | 142 | 141 | 142 | 1 |
-| test files | 238 | 214 | 220 | 253 | 411 |
+| test files | 238 | 214 | 220 | 253 | 416 |
 | metode builder tidak diekspor (Go) | — | — | — | 62 dari 1788 | — |
 
 Catatan pembacaan: kolom *parser files*, *terminology files*, dan *queue files* menghitung
